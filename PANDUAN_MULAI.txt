@@ -1,0 +1,21 @@
+FLIPPLAY — MULAI DI SINI
+
+1. Ekstrak ZIP dan buka folder FlipPlay_Laravel12 di VS Code.
+2. Jalankan MySQL dari XAMPP; buat database flipplay_db.
+3. Salin .env.example menjadi .env dan sesuaikan DB_DATABASE, DB_USERNAME, DB_PASSWORD.
+4. Terminal di folder project (folder yang berisi artisan):
+   composer install
+   php artisan key:generate
+   php artisan jwt:secret
+   php artisan migrate --seed
+   php artisan storage:link
+   php artisan config:clear
+5. Jalankan backend:
+   php artisan serve
+6. Buka http://127.0.0.1:8000
+7. Login creator: creator@flipplay.test / password
+   Login user: demo@flipplay.test / password
+8. Import postman/FlipPlay-Modul-4-6.postman_collection.json untuk menguji API.
+9. Baca docs/DEMO-CHECKLIST.md sebelum presentasi.
+
+Jangan gunakan migrate:fresh jika database berisi data penting.
