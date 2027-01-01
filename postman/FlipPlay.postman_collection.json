@@ -1,0 +1,497 @@
+{
+ "info": {
+  "name": "FlipPlay",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:8000/api"
+  },
+  {
+   "key": "user_token",
+   "value": ""
+  },
+  {
+   "key": "creator_token",
+   "value": ""
+  },
+  {
+   "key": "media_id",
+   "value": "1"
+  }
+ ],
+ "item": [
+  {
+   "name": "01 Register (201)",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/auth/register",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"Budi\", \"email\": \"budi@flipplay.test\", \"password\": \"password123\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "02 Login user",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/auth/login",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\": \"user@flipplay.test\", \"password\": \"password123\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "if (pm.response.json().token) pm.collectionVariables.set('user_token', pm.response.json().token);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "03 Login creator",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/auth/login",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\": \"creator@flipplay.test\", \"password\": \"password123\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "if (pm.response.json().token) pm.collectionVariables.set('creator_token', pm.response.json().token);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "04 Me",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/me",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{user_token}}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "05 List media + search",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/media?search=hai",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "06 Tambah media + file (201)",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/media",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{creator_token}}"
+      }
+     ]
+    },
+    "body": {
+     "mode": "formdata",
+     "formdata": [
+      {
+       "key": "title",
+       "value": "Naruto",
+       "type": "text"
+      },
+      {
+       "key": "type",
+       "value": "anime",
+       "type": "text"
+      },
+      {
+       "key": "genre",
+       "value": "Action",
+       "type": "text"
+      },
+      {
+       "key": "aura",
+       "value": "High Energy",
+       "type": "text"
+      },
+      {
+       "key": "file",
+       "type": "file",
+       "src": ""
+      }
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "if (pm.response.code===201) pm.collectionVariables.set('media_id', pm.response.json().data.id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "07 Validasi judul kosong (422)",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/media",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{creator_token}}"
+      }
+     ]
+    },
+    "body": {
+     "mode": "formdata",
+     "formdata": [
+      {
+       "key": "title",
+       "value": "",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "08 User tambah media (403)",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/media",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{user_token}}"
+      }
+     ]
+    },
+    "body": {
+     "mode": "formdata",
+     "formdata": [
+      {
+       "key": "title",
+       "value": "Naruto",
+       "type": "text"
+      },
+      {
+       "key": "type",
+       "value": "anime",
+       "type": "text"
+      },
+      {
+       "key": "genre",
+       "value": "Action",
+       "type": "text"
+      },
+      {
+       "key": "aura",
+       "value": "High Energy",
+       "type": "text"
+      },
+      {
+       "key": "file",
+       "type": "file",
+       "src": ""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "09 Detail media",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/media/{{media_id}}",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "10 Update media",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/media/{{media_id}}",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{creator_token}}"
+      }
+     ]
+    },
+    "body": {
+     "mode": "formdata",
+     "formdata": [
+      {
+       "key": "_method",
+       "value": "PATCH",
+       "type": "text"
+      },
+      {
+       "key": "genre",
+       "value": "Shounen",
+       "type": "text"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "11 Tambah koleksi (201)",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/collection/{{media_id}}",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{user_token}}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "12 Tambah koleksi lagi (409)",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/collection/{{media_id}}",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{user_token}}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "13 Lihat koleksi",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/collection",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{user_token}}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "14 Hapus dari koleksi",
+   "request": {
+    "method": "DELETE",
+    "url": "{{base}}/collection/{{media_id}}",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{user_token}}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "15 Hapus media",
+   "request": {
+    "method": "DELETE",
+    "url": "{{base}}/media/{{media_id}}",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{creator_token}}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "16 Logout",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/auth/logout",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{user_token}}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "17 Token setelah logout (401)",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/me",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{user_token}}"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FlipPlay — anime, manga, drama</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=DM+Sans:opsz,wght@9..40,400;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<header><a class="logo" href="#">Flip<i>▶</i>Play</a><input id="search" type="search" placeholder="Cari judul…" aria-label="Cari judul"><span id="who"></span><button id="add" hidden>＋ Tambah</button><button id="enter" class="solid">Masuk</button><button id="logout" hidden>Keluar</button></header>
+<section id="hero" aria-live="off"></section>
+<div id="marquee" aria-label="Sedang ramai"></div>
+<main>
+  <nav id="filters"><button class="on" data-aura="">Beranda</button><button data-aura="High Energy">⚡ High Energy</button><button data-aura="Melancholy">🌧 Melancholy</button><button data-aura="Binge Mode">🌙 Binge Mode</button><button id="mine">♥ Koleksiku</button></nav>
+  <div id="content"></div>
+</main>
+<footer>FlipPlay · proyek Praktikum Pemrograman Web · poster dari AniList dan Kitsu API</footer>
+<p id="msg" role="status"></p>
+<dialog id="detail"><button class="x" data-close aria-label="Tutup">✕</button><div id="info"></div><p class="note"></p></dialog>
+<dialog id="auth"><button class="x" data-close aria-label="Tutup">✕</button>
+  <div class="tabs"><button class="on" data-tab="login">Masuk</button><button data-tab="register">Daftar</button></div>
+  <form id="login"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button class="solid">Masuk</button></form>
+  <form id="register" hidden><input name="name" placeholder="Nama" required><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password (min 8)" required><button class="solid">Buat akun</button></form>
+  <p class="note"></p>
+</dialog>
+<dialog id="studio"><button class="x" data-close aria-label="Tutup">✕</button>
+  <form id="mediaForm"><h2 id="formTitle">Tambah judul</h2>
+    <input name="title" placeholder="Judul"><select name="type"><option>anime</option><option>manga</option><option>drama</option></select>
+    <input name="genre" placeholder="Genre"><select name="aura"><option>High Energy</option><option>Melancholy</option><option>Binge Mode</option></select>
+    <textarea name="description" rows="3" placeholder="Sinopsis singkat"></textarea>
+    <label>Cover (jpg, png, webp, maks 2 MB)<input name="file" type="file" accept="image/*"></label>
+    <button class="solid">Simpan</button></form>
+  <p class="note"></p>
+</dialog>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
